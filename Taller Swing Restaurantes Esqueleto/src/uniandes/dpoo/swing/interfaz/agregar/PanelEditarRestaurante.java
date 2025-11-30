@@ -19,63 +19,45 @@ public class PanelEditarRestaurante extends JPanel
      * Un selector (JComboBox) para que el usuario seleccione la calificacion (1 a 5) del restaurante
      */
     private JComboBox<String> cbbCalificacion;
-    /*
-     * Un selector (JComboBox) para que el usuario indique si ya visito el restaurante o no
-     */
     private JComboBox<String> cbbVisitado;
 
     public PanelEditarRestaurante( )
     {
         setLayout( new GridLayout( 3, 1 ) );
 
-        // Crea el campo para el nombre con una etiqueta al frente
-        JPanel pNombre = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
-        pNombre.add( new JLabel( "Nombre: " ) );
+        JPanel nombre = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        nombre.add( new JLabel( "Nombre: " ) );
         txtNombre = new JTextField( 20 );
-        pNombre.add( txtNombre );
-        add( pNombre );
+        nombre.add( txtNombre );
+        add( nombre );
 
-        // Crea el selector para la calificacion con una etiqueta al frente
-        JPanel pCalificacion = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
-        pCalificacion.add( new JLabel( "Calificacion: " ) );
+        JPanel calificacion = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        calificacion.add( new JLabel( "Calificacion: " ) );
         cbbCalificacion = new JComboBox<>( new String[]{ "1", "2", "3", "4", "5" } );
         cbbCalificacion.setSelectedIndex( 0 );
-        pCalificacion.add( cbbCalificacion );
-        add( pCalificacion );
+        calificacion.add( cbbCalificacion );
+        add( calificacion );
 
-        // Crea el selector para indicar si ya ha sido visitado, con una etiqueta al frente
-        JPanel pVisitado = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
-        pVisitado.add( new JLabel( "Visitado: " ) );
+        JPanel visitado = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        visitado.add( new JLabel( "Visitado: " ) );
         cbbVisitado = new JComboBox<>( new String[]{ "No", "Si" } );
         cbbVisitado.setSelectedIndex( 0 );
-        pVisitado.add( cbbVisitado );
-        add( pVisitado );
+        visitado.add( cbbVisitado );
+        add( visitado );
     }
 
-    /**
-     * Indica si en el selector se selecciono la opcion que dice que el restaurante fue visitado
-     * @return
-     */
     public boolean getVisitado( )
     {
         String seleccion = ( String )cbbVisitado.getSelectedItem( );
         return "Si".equalsIgnoreCase( seleccion );
     }
 
-    /**
-     * Indica la calificacion marcada en el selector
-     * @return
-     */
     public int getCalificacion( )
     {
         String calif = ( String )cbbCalificacion.getSelectedItem( );
         return Integer.parseInt( calif );
     }
 
-    /**
-     * Indica el nombre digitado para el restaurante
-     * @return
-     */
     public String getNombre( )
     {
         return txtNombre.getText( );

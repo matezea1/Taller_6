@@ -34,13 +34,11 @@ public class PanelBotonesAgregar extends JPanel implements ActionListener
 
         setLayout( new FlowLayout( ) );
 
-        // Agrega el boton para crear el restaurante
         butNuevo = new JButton( "Crear" );
         butNuevo.setActionCommand( CREAR );
         butNuevo.addActionListener( this );
         add( butNuevo );
 
-        // Agrga el boton para cerrar la ventana
         butCerrar = new JButton( "Cerrar" );
         butCerrar.setActionCommand( CERRAR );
         butCerrar.addActionListener( this );
